@@ -24,6 +24,7 @@ return {
 			"emmet-ls",
 			"yaml-language-server",
 			"taplo",
+			"basedpyright",
 
 			-- Formatters and linters
 			"stylua",
@@ -32,6 +33,8 @@ return {
 			"prettier",
 			"eslint_d",
 			"yamllint",
+			"ruff",
+			"sqlfluff",
 		}
 
 		require("mason").setup({})

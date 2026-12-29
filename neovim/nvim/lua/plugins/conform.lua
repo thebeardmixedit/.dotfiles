@@ -28,6 +28,9 @@ return {
 
 			yaml = { "prettier" },
 			toml = { "taplo" },
+
+			python = { "ruff_format" },
+			sql = { "sqlfluff" },
 		}
 
 		conform.setup({
@@ -40,6 +43,10 @@ return {
 
 			format_on_save = function(bufnr)
 				local ft = vim.bo[bufnr].filetype
+
+				if ft == "sql" then
+					return nil
+				end
 
 				if formatters_by_ft[ft] then
 					return {

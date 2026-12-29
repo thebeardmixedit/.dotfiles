@@ -120,6 +120,7 @@ return {
 				},
 			},
 			taplo = {},
+			basedpyright = {},
 		}
 
 		for name, server in pairs(servers) do

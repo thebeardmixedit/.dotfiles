@@ -14,6 +14,8 @@ local parsers = {
 	"yaml",
 	"toml",
 	"c",
+	"python",
+	"sql",
 }
 
 local filetypes = {
@@ -35,6 +37,8 @@ local filetypes = {
 	"yaml",
 	"toml",
 	"c",
+	"python",
+	"sql",
 }
 
 ---@type TheBeardLazyloadPluginSpec

@@ -15,6 +15,7 @@ return {
 		"zsh",
 		"yaml",
 		"toml",
+		"python",
 	},
 	format = {
 		"lua",
@@ -33,6 +34,8 @@ return {
 		"zsh",
 		"yaml",
 		"toml",
+		"python",
+		"sql",
 	},
 	lint = {
 		"javascript",
@@ -42,5 +45,7 @@ return {
 		"bash",
 		"sh",
 		"yaml",
+		"python",
+		"sql",
 	},
 }

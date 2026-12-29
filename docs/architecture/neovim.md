@@ -52,6 +52,39 @@ The supported Apple Silicon workstation installation route is the native Arm64 .
 
 Mason's prerequisite guard checks only that `dotnet` is executable, not that its version satisfies the active `csharp-language-server`. When troubleshooting installation or startup, explicitly compare the installed SDK/runtime with the active server's requirements; executable availability alone does not establish compatibility.
 
+## Python and SQL Editing
+
+Mason installs `basedpyright`, `ruff`, and `sqlfluff` at startup. `TSInstallConfigured` includes the `python` and `sql` parsers. Both filetypes activate Conform and nvim-lint. Use `<S-A-f>` for manual formatting and `<leader>ll` for manual linting.
+
+### Python
+
+Basedpyright provides Python language services and supplies LSP completion to Blink. Conform runs `ruff_format` on save and on demand. Formatting leaves lint fixes and import sorting to separate actions. nvim-lint runs Ruff after each write.
+
+Each project owns its Python runtime, virtual environment, dependencies, and diagnostic policy. For a project with a root-level `.venv`, the following `pyproject.toml` settings tell Basedpyright where to resolve imports and set Ruff's line length.
+
+```toml
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+reportUnusedImport = "none"
+
+[tool.ruff]
+line-length = 88
+```
+
+The optional `reportUnusedImport` setting suppresses duplicate unused-import diagnostics when Ruff owns that check. Activate the environment before launching Neovim so subprocesses inherit it. Other environment discovery strategies remain unverified.
+
+### SQL
+
+nvim-lint runs SQLFluff after each write. Conform runs SQLFluff's `fix` command for manual formatting only. SQL format-on-save is disabled. Set the dialect in the project's configuration. For SQLite, use a root-level `.sqlfluff` file.
+
+```ini
+[sqlfluff]
+dialect = sqlite
+```
+
+SQL language-server integration and schema-aware completion are deferred until a workflow requires them.
+
 ## Statusline
 
 The global statusline shows mode, Git information, file information, diagnostics, attached language servers, and cursor position. It follows the active buffer. `<A-p>` switches between the filename and the working path. Fzf and Harpoon use an empty statusline; selected tool buffers use simplified content.
@@ -109,3 +142,36 @@ Use a disposable or authorized application project with an app and a test projec
 4. Check `:lua print(vim.treesitter.get_parser(0):lang())` reports `c_sharp` and syntax highlighting works. If the parser is missing, install it explicitly with `:TSInstall c_sharp` before repeating the check.
 5. Disturb indentation, invoke `<S-A-f>` or `:lua require('conform').format({ async = true })`, and verify manual LSP formatting repairs it. Separately disturb indentation and save to confirm saving alone does not format C#; manually format again afterward.
 6. From Neovim, run `:!dotnet build <app.csproj>`, `:!dotnet run --project <app.csproj> --no-build`, and `:!dotnet test <tests.csproj>`, replacing the placeholders with actual project paths. Verify expected output and a passing test; introduce a deliberate behavior error that still compiles, save, and verify the test fails. Restore the behavior, save, and verify the test passes again.
+
+### Python and SQL Validation
+
+Use a fresh disposable directory outside dotfiles. Start with the three tools installed in `:Mason` and both parsers available. Run from the project root so SQLFluff can find `.sqlfluff` when linting standard input.
+
+1. Create `pyproject.toml` and `.sqlfluff` using the [editing examples](#python-and-sql-editing). Run the following in the project root to create a module available only inside the test environment.
+
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -c 'import pathlib, sysconfig; pathlib.Path(sysconfig.get_path("purelib"), "demo_local.py").write_text("answer = 42\n")'
+   nvim main.py
+   ```
+
+2. Enter the following in `main.py` and save.
+
+   ```python
+   import os
+   from demo_local import answer
+   print( answer )
+   ```
+
+3. Check `:checkhealth vim.lsp` for Basedpyright attached at the project root. Verify that `demo_local` resolves and typing `answer.` offers integer members such as `bit_length` in Blink. Undo the completion probe. Run `:!python -c "import sys, demo_local; print(sys.executable, demo_local.__file__)"` and check that both paths are inside `.venv`.
+4. Confirm that saving changed the last line to `print(answer)` and kept the unused import. Check for one Ruff `F401` diagnostic on `os` with the optional override enabled. Disturb the spacing again and use `<S-A-f>` to check manual formatting.
+5. Open `query.sql` with `:edit query.sql` and save `select  1 as result;`. Check that the double space survives the save and SQLFluff reports a spacing violation. Use `<S-A-f>` to correct the spacing, then save and verify the violation clears. Run `:!sqlite3 :memory: < query.sql` and expect `1`.
+6. In each buffer, check highlighting and run `:lua print(vim.treesitter.get_parser(0):lang())`. Expect `python` and `sql` respectively.
+
+#### December 29, 2026 results
+
+The interactive Python checks used Neovim 0.12.2, Python 3.15.3, and Basedpyright 1.40.3. The Python SQLite library was 3.55.0 and the system SQLite CLI was 3.51.0.
+
+- Observed three installed Mason packages and both Treesitter parsers. Basedpyright attached at the correct root and resolved a module installed only in the activated virtual environment. Neovim subprocesses used that environment. Blink offered Python member completion, Ruff formatted on save and reported lint diagnostics, and the project override suppressed duplicate unused-import diagnostics.
+- The user reported successful SQL parsing, linting, manual formatting, and SQLite execution. Saving SQL left the formatting intact.

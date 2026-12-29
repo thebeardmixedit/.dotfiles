@@ -16,6 +16,9 @@ return {
 			bash = { "shellcheck" },
 			sh = { "shellcheck" },
 			yaml = { "yamllint" },
+
+			python = { "ruff" },
+			sql = { "sqlfluff" },
 		}
 
 		vim.api.nvim_create_autocmd("BufWritePost", {
