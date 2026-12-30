@@ -1,0 +1,181 @@
+#!/bin/zsh
+
+emulate -L zsh
+setopt ERR_EXIT NO_UNSET
+readonly SCRIPT_ROOT="${0:A:h:h}"
+
+usage() {
+    print -u2 -- "Usage: mkproject [options] <project-name>
+
+Options:
+  -g                 Initialize Git and .gitignore
+  -a                 Create AGENTS.md
+  --template <name>  Apply a project template
+  -h, --help         Display help"
+}
+
+die() {
+    print -u2 -- "mkproject: $*"
+    exit 1
+}
+
+write_gitignore() {
+    local project_dir="$1"
+
+    cat >"$project_dir/.gitignore" <<'EOF'
+# Personal notes and todos
+notes.md
+
+# Editor project settings
+.vscode/
+
+# Backup directories
+backups/
+
+# Logs
+*.log
+
+# macOS metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+.DocumentRevisions-V100/
+.TemporaryItems/
+TheVolumeSettingsFolder
+
+# Windows metadata
+Desktop.ini
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+
+# Keep example environment files
+!.env.example
+!.env.sample
+
+# Vim and Neovim temporary files
+*.swp
+*.swo
+*.swn
+*~
+*.un~
+
+# Local directory environment
+.direnv/
+EOF
+}
+
+load_template() {
+    local name="$1"
+    local template_dir="$SCRIPT_ROOT/lib/mkproject"
+
+    [[ "$name" =~ ^[a-z][a-z0-9_-]*$ ]] ||
+        die "Invalid template name: $name"
+
+    [[ -f "$template_dir/$name" ]] ||
+        die "Unknown template: $name"
+
+    source "$template_dir/$name"
+}
+
+main() {
+    local root="$HOME/Code"
+    local name=""
+    local template=""
+    local project_dir
+
+    local -i init_git=0
+    local -i init_agents=0
+
+    while (($#)); do
+        case "$1" in
+        -h | --help)
+            usage
+            return 0
+            ;;
+        -g)
+            init_git=1
+            ;;
+        -a)
+            init_agents=1
+            ;;
+        -ga | -ag)
+            init_git=1
+            init_agents=1
+            ;;
+        --template)
+            (($# >= 2)) || die "Missing template name"
+            [[ -n "$2" && "$2" != -* ]] ||
+                die "Invalid template name"
+            template="$2"
+            shift
+            ;;
+        -*)
+            die "Unknown option: $1"
+            ;;
+        *)
+            [[ -z "$name" ]] ||
+                die "Unexpected argument: $1"
+            name="$1"
+            ;;
+        esac
+
+        shift
+    done
+
+    # Validate before modifying the filesystem.
+    [[ -n "$name" ]] || die "Missing project name"
+
+    [[ "$name" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] ||
+        die "Invalid project name: $name"
+
+    if [[ -n "$template" ]]; then
+        load_template "$template"
+        template_validate "$name"
+    fi
+
+    [[ -d "$root" ]] ||
+        die "Project root does not exist: $root"
+
+    if ((init_git)); then
+        command -v git >/dev/null 2>&1 ||
+            die "Git is not installed"
+    fi
+
+    project_dir="$root/$name"
+
+    # Create project directory.
+    mkdir -- "$project_dir" ||
+        die "Unable to create project directory"
+
+    # Base project files.
+    print -r -- "# $name" >"$project_dir/README.md"
+
+    if ((init_git)); then
+        git init --quiet "$project_dir" >&2
+        write_gitignore "$project_dir"
+    fi
+
+    if ((init_agents)); then
+        print -r -- "# Project Instructions" \
+            >"$project_dir/AGENTS.md"
+    fi
+
+    # Apply project template.
+    if [[ -n "$template" ]]; then
+        template_create "$project_dir" "$name"
+
+        if ((init_git)); then
+            template_gitignore >>"$project_dir/.gitignore"
+        fi
+    fi
+
+    # Return the project path to the calling shell.
+    print -r -- "$project_dir"
+}
+
+main "$@"

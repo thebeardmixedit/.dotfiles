@@ -100,3 +100,12 @@ workspace_neovim() {
     cd "$NEOVIM" || return
     workspace_edit --search "$NEOVIM"
 }
+
+mkproject() {
+    local project_dir
+
+    project_dir=$(command mkproject "$@") || return $?
+    [[ -n "$project_dir" ]] || return 0
+
+    cd -- "$project_dir"
+}

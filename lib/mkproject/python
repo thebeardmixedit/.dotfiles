@@ -1,0 +1,69 @@
+#!/usr/bin/env zsh
+
+template_validate() {
+    local name="${1:l}"
+
+    name="${name//-/_}"
+    name="${name//./_}"
+
+    [[ "$name" =~ ^[a-z_][a-z0-9_]*$ ]] ||
+        die "Invalid Python package name: $name"
+
+    case "$name" in
+    false | none | true | and | as | assert | async | await | break | \
+        class | continue | def | del | elif | else | except | finally | \
+        for | from | global | if | import | in | is | lambda | nonlocal | \
+        not | or | pass | raise | return | try | while | with | yield)
+        die "Reserved Python package name: $name"
+        ;;
+    esac
+}
+
+template_create() {
+    local project_dir="$1"
+    local name="$2"
+    local package_name="${name:l}"
+
+    package_name="${package_name//-/_}"
+    package_name="${package_name//./_}"
+
+    mkdir -p -- "$project_dir/src/$package_name"
+    mkdir -- "$project_dir/tests"
+
+    touch -- "$project_dir/src/$package_name/__init__.py"
+    touch -- "$project_dir/tests/__init__.py"
+
+    cat >"$project_dir/pyproject.toml" <<EOF
+[project]
+name = "$name"
+version = "0.1.0"
+EOF
+}
+
+template_gitignore() {
+    cat <<'EOF'
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Packaging and distribution
+build/
+dist/
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Static analysis caches
+.mypy_cache/
+.ruff_cache/
+EOF
+}
