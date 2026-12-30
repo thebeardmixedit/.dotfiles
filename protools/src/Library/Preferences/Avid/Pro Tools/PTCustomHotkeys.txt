@@ -12,11 +12,6 @@
             "New Modifiers": "<Cmd>"
         },
         {
-            "Command": "RenameTracks",
-            "New Key": "R",
-            "New Modifiers": "<Cmd>"
-        },
-        {
             "Command": "ChangeSelectedTracksActiveState",
             "New Key": "A",
             "New Modifiers": "<Opt>+<Shift>"
@@ -32,11 +27,6 @@
             "New Modifiers": "<Ctrl>+<Shift>"
         },
         {
-            "Command": "CreateClickTrack",
-            "New Key": "N",
-            "New Modifiers": "<Cmd>+<Opt>+<Shift>"
-        },
-        {
             "Command": "SoloClearAllTracks",
             "New Key": "BackSpace",
             "New Modifiers": "<Cmd>+<Ctrl>"
@@ -49,11 +39,9 @@
             "New Modifiers": ""
         },
         {
-            "Command": "CaptureRegion",
-            "Original Key": "R",
-            "Original Modifiers": "<Cmd>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
+            "Command": "DeleteFades",
+            "New Key": "BackSpace",
+            "New Modifiers": "<Cmd>+<Shift>"
         },
         {
             "Command": "NudgeClipGainLeftByNextBiggerGrid",
@@ -63,33 +51,21 @@
             "New Modifiers": ""
         },
         {
-            "Command": "ShowDSPUsageWindow",
-            "New Key": "U",
-            "New Modifiers": "<Cmd>+<Opt>+<Ctrl>+<Shift>"
-        },
-        {
             "Command": "ShowSessionView",
             "Original Key": "Numpad 7",
             "Original Modifiers": "<Opt>",
-            "New Key": "Invalid",
+            "New Key": "8",
             "New Modifiers": ""
         },
         {
             "Command": "ShowLeftSideViews",
             "New Key": "1",
-            "New Modifiers": "<Ctrl>"
+            "New Modifiers": ""
         },
         {
             "Command": "ShowColorPaletteWindow",
             "New Key": "C",
             "New Modifiers": "<Opt>+<Ctrl>+<Shift>"
-        },
-        {
-            "Command": "ShowElasticPropertiesWindow",
-            "Original Key": "Numpad 5",
-            "Original Modifiers": "<Opt>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
         },
         {
             "Command": "PlaybackEngine",
@@ -104,42 +80,21 @@
         {
             "Command": "RecallPresetMemory1",
             "Original Key": "1",
-            "Original Modifiers": "<Ctrl>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
-            "Command": "RecallPresetMemory1",
-            "Original Key": "1",
-            "Original Modifiers": "<Ctrl>+<Focus>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
         {
             "Command": "RecallPresetMemory2",
             "Original Key": "2",
-            "Original Modifiers": "<Ctrl>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
-            "Command": "RecallPresetMemory2",
-            "Original Key": "2",
-            "Original Modifiers": "<Ctrl>+<Focus>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
         {
             "Command": "RecallPresetMemory3",
             "Original Key": "3",
-            "Original Modifiers": "<Ctrl>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
-            "Command": "RecallPresetMemory3",
-            "Original Key": "3",
-            "Original Modifiers": "<Ctrl>+<Focus>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
@@ -153,6 +108,13 @@
         {
             "Command": "RecallPresetMemory4",
             "Original Key": "4",
+            "Original Modifiers": "<Focus>",
+            "New Key": "Invalid",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "RecallPresetMemory4",
+            "Original Key": "4",
             "Original Modifiers": "<Ctrl>+<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
@@ -160,14 +122,7 @@
         {
             "Command": "RecallPresetMemory5",
             "Original Key": "5",
-            "Original Modifiers": "<Ctrl>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
-            "Command": "RecallPresetMemory5",
-            "Original Key": "5",
-            "Original Modifiers": "<Ctrl>+<Focus>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
@@ -186,37 +141,23 @@
             "New Modifiers": ""
         },
         {
-            "Command": "ShuttleAtSpeed8",
-            "Original Key": "Numpad 8",
-            "Original Modifiers": "<Opt>+<Ctrl>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
             "Command": "PlayToEditStart",
             "Original Key": "6",
-            "Original Modifiers": "<Ctrl>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
         {
             "Command": "PlayFromEditStart",
             "Original Key": "7",
-            "Original Modifiers": "<Ctrl>",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
         {
-            "Command": "PlayThroughEditStart",
-            "Original Key": "LeftArrow",
-            "Original Modifiers": "<Cmd>+<Opt>",
-            "New Key": "Invalid",
-            "New Modifiers": ""
-        },
-        {
-            "Command": "PlayThroughEditEnd",
-            "Original Key": "RightArrow",
-            "Original Modifiers": "<Cmd>+<Opt>",
+            "Command": "PlayToEditEnd",
+            "Original Key": "8",
+            "Original Modifiers": "<Focus>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
@@ -256,9 +197,30 @@
             "New Modifiers": ""
         },
         {
-            "Command": "MoveTrackToNewFolder",
-            "Original Key": "N",
-            "Original Modifiers": "<Cmd>+<Opt>+<Shift>",
+            "Command": "TrimNoteStartEarlierByGridAmount",
+            "Original Key": "LeftArrow",
+            "Original Modifiers": "<Ctrl>",
+            "New Key": "Invalid",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "TrimNoteStartLaterByGridAmount",
+            "Original Key": "RightArrow",
+            "Original Modifiers": "<Ctrl>",
+            "New Key": "Invalid",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "TrimNoteStartEarlierByDoubleAmount",
+            "Original Key": "LeftArrow",
+            "Original Modifiers": "<Ctrl>+<Shift>",
+            "New Key": "Invalid",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "TrimNoteStartLaterByDoubleAmount",
+            "Original Key": "RightArrow",
+            "Original Modifiers": "<Ctrl>+<Shift>",
             "New Key": "Invalid",
             "New Modifiers": ""
         },
@@ -278,9 +240,16 @@
         },
         {
             "Command": "ClipFXReveal",
-            "Original Key": "6",
+            "Original Key": "Numpad 6",
             "Original Modifiers": "<Opt>",
             "New Key": "3",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "ShowMaxDockedMelodyne",
+            "Original Key": "8",
+            "Original Modifiers": "<Opt>+<Ctrl>",
+            "New Key": "4",
             "New Modifiers": "<Ctrl>"
         },
         {
@@ -289,39 +258,51 @@
             "New Modifiers": "<Ctrl>+<Shift>"
         },
         {
+            "Command": "ShowDockedARATabMelodyne",
+            "Original Key": "Numpad 8",
+            "Original Modifiers": "<Opt>",
+            "New Key": "4",
+            "New Modifiers": ""
+        },
+        {
+            "Command": "ShowDockedARATabVocAlign",
+            "New Key": "5",
+            "New Modifiers": ""
+        },
+        {
             "Command": "GoToNextMemoryLocation",
             "New Key": "RightArrow",
-            "New Modifiers": "<Cmd>+<Opt>"
+            "New Modifiers": "<Ctrl>"
         },
         {
             "Command": "ExtendSelectionToNextMemoryLocation",
             "New Key": "RightArrow",
-            "New Modifiers": "<Cmd>+<Opt>+<Shift>"
+            "New Modifiers": "<Ctrl>+<Shift>"
         },
         {
             "Command": "GoToPreviousMemoryLocation",
             "New Key": "LeftArrow",
-            "New Modifiers": "<Cmd>+<Opt>"
+            "New Modifiers": "<Ctrl>"
         },
         {
             "Command": "ExtendSelectionToPreviousMemoryLocation",
             "New Key": "LeftArrow",
-            "New Modifiers": "<Cmd>+<Opt>+<Shift>"
+            "New Modifiers": "<Ctrl>+<Shift>"
         },
         {
             "Command": "ShowClipList",
             "New Key": "2",
-            "New Modifiers": "<Ctrl>"
+            "New Modifiers": ""
         },
         {
-            "Command": "ShowDockedPanelPluginTabSplice",
-            "New Key": "7",
-            "New Modifiers": "<Ctrl>"
+            "Command": "ShowDockedPanelPluginTabStem Separator",
+            "New Key": "6",
+            "New Modifiers": ""
         },
         {
             "Command": "ShowSoundFlowPanel",
-            "New Key": "6",
-            "New Modifiers": "<Ctrl>"
+            "New Key": "7",
+            "New Modifiers": ""
         }
     ]
 }

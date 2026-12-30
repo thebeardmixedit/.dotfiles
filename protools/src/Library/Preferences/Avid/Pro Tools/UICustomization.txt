@@ -1,15 +1,23 @@
 {
     "MajorVersion": "2",
     "MinorVersion": "0",
+    "CurrentPreset": "TB PT Theme Backup.ptpreset",
     "General": {
         "Foreground Color": "Default",
         "Brightness": "50",
         "Text Saturation": "100",
         "Background Color": "Default",
-        "Background Brightness": "35",
+        "Background Brightness": "25",
         "Background Saturation": "100",
         "Toolbar Brightness": "0",
         "High Contrast UI": "0"
+    },
+    "Clips": {
+        "Waveform Brightness": "81",
+        "Clip Background": "50",
+        "Melodyne Note Brightness:": "100",
+        "Melodyne Note Saturation:": "100",
+        "Edit Selection": "50"
     },
     "Tracks": {
         "IO Plate Saturation": "50",
@@ -64,23 +72,6 @@
         "Inactive Track Brightness": "30",
         "Inactive Track Saturation": "100"
     },
-    "Clips": {
-        "Waveform Brightness": "81",
-        "Clip Background": "50",
-        "Melodyne Note Brightness:": "100",
-        "Melodyne Note Saturation:": "100",
-        "Edit Selection": "50"
-    },
-    "Grids": {
-        "Brightness (Grid Mode)": "50",
-        "Opacity (Grid Mode)": "67",
-        "Brightness (Non-Grid Mode)": "50",
-        "Opacity (Non-Grid Mode)": "50"
-    },
-    "Marker Lines": {
-        "Marker Color": "Default",
-        "Brightness": "69"
-    },
     "Automation View": {
         "Waveform Brightness": "85",
         "Waveform Saturation": "61",
@@ -94,5 +85,15 @@
         "Analysis Marker Brightness": "50",
         "Analysis Marker Saturation": "50",
         "Background Brightness": "50"
+    },
+    "Grids": {
+        "Brightness (Grid Mode)": "50",
+        "Opacity (Grid Mode)": "67",
+        "Brightness (Non-Grid Mode)": "50",
+        "Opacity (Non-Grid Mode)": "50"
+    },
+    "Marker Lines": {
+        "Marker Color": "Default",
+        "Brightness": "69"
     }
 }
