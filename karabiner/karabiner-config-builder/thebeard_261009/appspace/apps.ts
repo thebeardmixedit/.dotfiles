@@ -31,10 +31,10 @@ export default [
 
     bind("z", script(focusAppspace, { args: ["us.zoom.xos", "zm"] })),
     bind(shift("z"), aerospace("move-node-to-workspace --focus-follows-window zm")),
-    bind("c", script(focusAppspace, { args: ["com.openai.codex", "ai"] })),
-    bind(shift("c"), aerospace("move-node-to-workspace --focus-follows-window ai")),
     bind("x", script(focusAppspace, { args: ["com.spotify.client", "sp"] })),
     bind(shift("x"), aerospace("move-node-to-workspace --focus-follows-window sp")),
+    bind("c", script(focusAppspace, { args: ["com.openai.codex", "ai"] })),
+    bind(shift("c"), aerospace("move-node-to-workspace --focus-follows-window ai")),
     bind("v", script(focusAppspace, { args: ["com.electron.samply", "sa"] })),
     bind(shift("v"), aerospace("move-node-to-workspace --focus-follows-window sa")),
     bind("b", script(focusAppspace, { args: ["com.brave.Browser", "br", openBraveBrowserWindow] })),
@@ -66,4 +66,6 @@ export default [
     bind(shift("n"), aerospace("move-node-to-workspace --focus-follows-window nt")),
     bind("m", script(focusAppspace, { args: ["com.apple.Music", "mu"] })),
     bind(shift("m"), aerospace("move-node-to-workspace --focus-follows-window mu")),
+    bind("comma", script(focusAppspace, { args: ["ai.elementlabs.lmstudio", "lm"] })),
+    bind(shift("comma"), aerospace("move-node-to-workspace --focus-follows-window lm")),
 ];

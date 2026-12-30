@@ -2,8 +2,10 @@ import { bind, aerospace, shift, opt, cmd, macro } from "karabiner-config-builde
 
 export default [
     bind("spacebar", aerospace("fullscreen")),
-    bind("hyphen", macro(aerospace("fullscreen off"), aerospace("resize smart -200"))),
-    bind("equal_sign", macro(aerospace("fullscreen off"), aerospace("resize smart +200"))),
+    bind("hyphen", macro(aerospace("fullscreen off"), aerospace("resize smart -50"))),
+    bind("equal_sign", macro(aerospace("fullscreen off"), aerospace("resize smart +50"))),
+    bind(shift("hyphen"), macro(aerospace("fullscreen off"), aerospace("resize smart -200"))),
+    bind(shift("equal_sign"), macro(aerospace("fullscreen off"), aerospace("resize smart +200"))),
 
     bind("semicolon", aerospace("layout tiles horizontal vertical")),
     bind(opt("semicolon"), aerospace("layout accordion horizontal vertical")),
@@ -17,10 +19,10 @@ export default [
     bind("up_arrow", aerospace("focus up")),
     bind("right_arrow", aerospace("focus right")),
 
-    bind(cmd("left_arrow"), aerospace("move left")),
-    bind(cmd("down_arrow"), aerospace("move down")),
-    bind(cmd("up_arrow"), aerospace("move up")),
-    bind(cmd("right_arrow"), aerospace("move right")),
+    bind(shift("left_arrow"), aerospace("move left")),
+    bind(shift("down_arrow"), aerospace("move down")),
+    bind(shift("up_arrow"), aerospace("move up")),
+    bind(shift("right_arrow"), aerospace("move right")),
 
     bind("quote", aerospace("workspace ex")),
     bind("0", aerospace("workspace 0")),

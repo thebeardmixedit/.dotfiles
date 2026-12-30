@@ -8,27 +8,18 @@ import {
     cmd,
     soundflow,
     type LayerDefinition,
+    type Manipulator,
     type KeyCode,
+    type To,
 } from "karabiner-config-builder";
 
 export default function (context: ProToolsCommandsLayerContext): LayerDefinition {
     return layer("pt-commands", {
         trigger: context.trigger,
+        tapped: context.tapped || key(context.trigger),
         block: true,
         tapTimeoutMs: 150,
         bindings: [
-            bind("spacebar", key(cmd("spacebar")), {
-                description: "Pro Tools Command: Toggle record",
-            }),
-
-            bind("1", key("f1"), {
-                description: "Pro Tools Command: Shuffle mode",
-            }),
-            bind("2", key("f2"), { description: "Pro Tools Command: Slip mode" }),
-            bind("3", key("f3"), { description: "Pro Tools Command: Spot mode" }),
-            bind("4", key("f4"), { description: "Pro Tools Command: Grid mode" }),
-            bind("5", key("f5"), { description: "Pro Tools Command: Zoom tool" }),
-
             bind("q", key(ctrl(ctrl("down_arrow"))), {
                 description: "Pro Tools Command: Track size decrease",
             }),
@@ -85,31 +76,32 @@ export default function (context: ProToolsCommandsLayerContext): LayerDefinition
             bind("b", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgq36zbz000gq31034m0h55l"), {
                 description: "Pro Tools SF Command: Track set output (search)",
             }),
+
             bind("6", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmccz80st0000i310k0npu112"), {
-                description: "Pro Tools Command: Create Session from Template - New Session",
+                description: "Pro Tools SF Command: Create Session from Template - New Session",
             }),
             bind("7", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmbd1pv3900074d10q8plyqlu"), {
-                description: "Pro Tools Command: Create Session from Template - Client Recording Session",
+                description: "Pro Tools SF Command: Create Session from Template - Client Recording Session",
             }),
             bind(
                 cmd("7"),
                 soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmbd4y034000f4d1033wsmtld"),
                 {
-                    description: "Pro Tools Command: Create Session from Template - Client Recording Session [Alt]",
+                    description: "Pro Tools SF Command: Create Session from Template - Client Recording Session [Alt]",
                 },
             ),
             bind("8", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmbd6jngj000h4d109lwmqyo0"), {
-                description: "Pro Tools Command: Create Session from Template - Mix Session",
+                description: "Pro Tools SF Command: Create Session from Template - Mix Session",
             }),
             bind(
                 cmd("8"),
                 soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmcczl7a10002i3105vzqxthg"),
                 {
-                    description: "Pro Tools Command: Create Session from Template - Mix Session [Alt]",
+                    description: "Pro Tools SF Command: Create Session from Template - Mix Session [Alt]",
                 },
             ),
             bind("9", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgosk1rn0003fq10bt0vs3yt#cmbd0euqh00024d102atl7q5s"), {
-                description: "Pro Tools Command: Create Session from Template - My Block Recording Session",
+                description: "Pro Tools SF Command: Create Session from Template - My Block Recording Session",
             }),
 
             bind("l", key(shift(cmd("l"))), {
@@ -119,13 +111,26 @@ export default function (context: ProToolsCommandsLayerContext): LayerDefinition
                 description: "Pro Tools SF Command: Toggle punch/loop record",
             }),
 
-            bind("n", key(opt("f7")), {
-                description: "Pro Tools Command: Toggle Bars|Beats & Mins|Secs",
+            bind("n", soundflow("user:cmgnahvnh0002h7102o78pzro:cmks0chqx0007vb23w8t2ib2v"), {
+                description: "Pro Tools SF Command: Toggle Bars|Beats & Mins|Secs",
             }),
+            bind("m", soundflow("user:cmgnahvnh0002h7102o78pzro:cmgt0qfyt000gj710nqx432ju"), {
+                description: "Pro Tools SF Command: Toggle click track mute",
+            }),
+            bind("slash", soundflow("user:cmgnahvnh0002h7102o78pzro:cmi87byf6000wiw23ul7hbcbw"), {
+                description: "Pro Tools SF Command: Reveal current session in Finder",
+            }),
+
+            bind("left_arrow", key("l"), { description: "Pro Tools Command: Move edit insertion to previous edit" }),
+            bind("right_arrow", key("quote"), { description: "Pro Tools Command: Move edit insertion to next edit" }),
+            bind("up_arrow", key("p"), { description: "Pro Tools Command: Move edit insertion up" }),
+            bind("down_arrow", key("semicolon"), { description: "Pro Tools Command: Move edit insertion down" }),
         ],
     });
 }
 
 export interface ProToolsCommandsLayerContext {
     trigger: KeyCode;
+    tapped?: To;
+    deviceBindings?: Manipulator[];
 }

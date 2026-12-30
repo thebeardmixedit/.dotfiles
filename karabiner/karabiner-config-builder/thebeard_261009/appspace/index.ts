@@ -1,20 +1,26 @@
-import { group, key, layer, none, type GroupDefinition, type KeyCode } from "karabiner-config-builder";
+import { group, key, layer, type To, type GroupDefinition, type KeyCode } from "karabiner-config-builder";
 
 import apps from "./apps.ts";
 import aerospace from "./aerospace.ts";
 
-export default function (trigger: KeyCode): GroupDefinition {
+export default function (context: AppspaceGroupContext): GroupDefinition {
     return group(
         {
-            description: "Aerospace/app commands",
+            description: `Aerospace/app layer [${context.keyboard}]`,
         },
 
         layer("appspace", {
-            trigger,
-            tapped: key(trigger),
+            trigger: context.trigger,
+            tapped: context.tapped || key(context.trigger),
             block: true,
             tapTimeoutMs: 150,
             bindings: [...apps, ...aerospace],
         }),
     );
+}
+
+interface AppspaceGroupContext {
+    keyboard: string;
+    trigger: KeyCode;
+    tapped?: To;
 }

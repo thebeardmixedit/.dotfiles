@@ -10,18 +10,19 @@ import {
     soundflow,
     type LayerDefinition,
     type KeyCode,
+    type Manipulator,
+    type To,
 } from "karabiner-config-builder";
-
-import { moonlanderMarkerBindings } from "./moonalander-remaps.ts";
 
 export default function (context: ProToolsMarkerLayerContext): LayerDefinition {
     return layer("pt-markers", {
         trigger: context.trigger,
-        tapped: key(context.tapped || context.trigger),
+        tapped: context.tapped || key(context.trigger),
         block: true,
         tapTimeoutMs: 150,
         bindings: [
-            ...moonlanderMarkerBindings(),
+            ...(context.deviceBindings ?? []),
+
             bind("1", macro(key("keypad_period"), key("keypad_1"), key("keypad_period")), {
                 description: "Pro Tools Marker: Go to 1",
             }),
@@ -344,5 +345,6 @@ export default function (context: ProToolsMarkerLayerContext): LayerDefinition {
 
 export interface ProToolsMarkerLayerContext {
     trigger: KeyCode;
-    tapped?: KeyCode;
+    tapped?: To;
+    deviceBindings?: Manipulator[];
 }
