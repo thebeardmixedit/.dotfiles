@@ -79,3 +79,8 @@ bind -x '"\C-b\C-p":workspace_projects'
 bind -x '"\C-b\C-b":workspace_dotfiles'
 bind -x '"\C-b\C-n":workspace_neovim'
 bind '"\C-b\C-l":"clear\C-m"'
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/thebeard/.lmstudio/bin"
+# End of LM Studio CLI section
+
