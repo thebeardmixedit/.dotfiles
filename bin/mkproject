@@ -156,7 +156,7 @@ main() {
     print -r -- "# $name" >"$project_dir/README.md"
 
     if ((init_git)); then
-        git init --quiet "$project_dir" >&2
+        git init --quiet --initial-branch=main "$project_dir" >&2
         write_gitignore "$project_dir"
     fi
 
