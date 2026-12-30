@@ -198,6 +198,7 @@ fi
 bindkey -s '^B^P' '^uworkspace_projects^M'
 bindkey -s '^B^B' '^uworkspace_dotfiles^M'
 bindkey -s '^B^N' '^uworkspace_neovim^M'
+bindkey -s '^B^H' '^uzsh-history^M'
 # bindkey -s '^B^P' '^utmux-sessionizer -s "${CODE}" -e "${CODE}/personal" -e "${CODE}/neovim"^M'
 # bindkey -s '^B^B' '^utmux-sessionizer "${DOTFILES}"^M'
 # bindkey -s '^B^N' '^utmux-sessionizer -s "${NEOVIM}"^M'
@@ -237,3 +238,7 @@ if [[ -n "${syntax_highlighting:-}" ]]; then
 fi
 
 unset syntax_highlighting
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/thebeard/.lmstudio/bin"
+# End of LM Studio CLI section
