@@ -32,6 +32,10 @@ local function new_file()
 	end)
 end
 
+local function print_diagnostics()
+	vim.print(vim.diagnostic.get())
+end
+
 -- Files
 u.keymap({ keys = "<A-r>", cmd = "<cmd>confirm edit<CR>", opts = { desc = "Reload the current buffer" } })
 u.keymap({ keys = "<A-s>", cmd = "<cmd>write<CR>", opts = { desc = "Write (save) the current buffer" } })
@@ -102,3 +106,6 @@ u.keymap({ keys = "<Esc>", cmd = "<cmd>nohlsearch<CR>", opts = { desc = "Clear s
 
 -- Terminal
 u.keymap({ modes = "t", keys = "<Esc>", cmd = [[<C-\><C-n>]], opts = { desc = "Exit terminal mode" } })
+
+-- Diagnostics
+u.keymap({ keys = "<leader>dd", cmd = print_diagnostics, opts = { desc = "[d]isplay diagnostics" } })
